@@ -26,6 +26,7 @@ public class SniperIdleState : SniperState
     public override void Init()
     {
         context.GetHealthManager.data = context.GetData;
+        context.GetEvents.Type = context.GetData.type;
     }
 
     public override IEnumerator OnStateEnter()

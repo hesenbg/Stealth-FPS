@@ -1,7 +1,7 @@
 using UnityEngine;
 public class EnemyCombatLogic : MonoBehaviour
 {
-    [SerializeField] float FireRate = 1f; // time between shots in seconds
+    [SerializeField] float TimeBetweenShots = 1f; // time between shots in seconds
     float fireTimer = 0f;
     [SerializeField] LayerMask TargetLayer;
     [SerializeField] int damage;
@@ -34,7 +34,7 @@ public class EnemyCombatLogic : MonoBehaviour
     public bool CanShoot()
     {
         if (fireTimer > 0f) return false;
-        fireTimer = FireRate;
+        fireTimer = TimeBetweenShots;
         return true;
     }
     void OnDrawGizmos()

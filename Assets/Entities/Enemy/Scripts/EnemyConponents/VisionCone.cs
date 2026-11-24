@@ -31,6 +31,9 @@ public class VisionCone : MonoBehaviour
     public event EventHandler<EventData> TargetSuspiciousSight;
     public event EventHandler<EventData> TargetoutSight;
     private event EventHandler<EventData> TargetEnterSight;
+
+    public static Action OnNotified;
+    static bool HasNotified = false;
     #endregion
 
     #region Private State
@@ -54,7 +57,7 @@ public class VisionCone : MonoBehaviour
 
     private void Start()
     {
-        if(data== null)
+        if (data == null)
             data = GetComponentInParent<EnemyStateMachine>().context.enemyAIData;
     }
 
@@ -67,7 +70,7 @@ public class VisionCone : MonoBehaviour
 
     private void FixedUpdate()
     {
-        UpdateAwareness();     
+        UpdateAwareness();
     }
 
     bool CheckUpdate()
@@ -96,8 +99,8 @@ public class VisionCone : MonoBehaviour
             if (!inCone) continue;
             if (!CheckInSight(target.gameObject)) continue;
             if (!target.TryGetComponent<ObservableObject>(out ObservableObject observable)) continue;
-            if (observable.GetObservability() == 0) continue;
-            if(observable.HasSeen) continue;
+            if (observable.GetObservability() == 0 && Vector3.Distance(transform.position, observable.transform.position) >= data.CurrentAwarenessState.ClearSightThreshold) continue;
+            if (observable.HasSeen) continue;
 
             if (highestPriority == null || observable.Priority < highestPriority.Priority)
                 highestPriority = observable;
@@ -126,7 +129,12 @@ public class VisionCone : MonoBehaviour
         if (inSight)
         {
             if (currentAwareness < AlarmAwareness)
-                currentAwareness += data.CurrentAwarenessState.AwarenessSpeed * MainTargetedObject.GetObservability() * Time.deltaTime;
+            {
+                float observability = Vector3.Distance(transform.position, MainTargetedObject.transform.position) < data.CurrentAwarenessState.ClearSightThreshold
+                    ? 1f
+                    : MainTargetedObject.GetObservability();
+                currentAwareness += data.CurrentAwarenessState.AwarenessSpeed * observability * Time.deltaTime;
+            }
         }
         else
         {
@@ -157,8 +165,14 @@ public class VisionCone : MonoBehaviour
                 {
                     EnemyManager.instance.LKP = MainTargetedObject.transform.position;
 
+
                     TargetFullySeen?.Invoke(this, sightData);
+
                     HasPlayerSeen = true;
+                    if (HasNotified)
+                        return;
+                    OnNotified?.Invoke();
+                    HasNotified = true;
                 }
                 else if (MainTargetedObject.Type == ObservableType.Clue && !alarmFired)
                 {

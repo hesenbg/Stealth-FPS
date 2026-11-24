@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f0e6e3f7c61eee47bbe7f7ddda2a6d7, type: 3}
+  m_Name: Enemy7
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAIData
+  CurrentAwarenessState:
+    SightRange: 10
+    AwarenessSpeed: 8
+    Angle: 45
+    AllyCallSpeed: 2
+    AllyCallNumber: 2
+    AudioDetetctionRange: 8
+    MovementSpeed: 0.7
+  MinClearSightThreshold: 2.5
+  type: 0
+  PatrolPositions:
+  - Position: {x: 0, y: 0, z: 0}
+    WaitTime: 1
+  - Position: {x: -0.6, y: 0, z: 2.39}
+    WaitTime: 1
+  - Position: {x: 1.86, y: 0, z: 7.43}
+    WaitTime: 1
+  - Position: {x: 2.06, y: 0, z: 13.17}
+    WaitTime: 1
+  - Position: {x: 5.68, y: 0, z: 14.3}
+    WaitTime: 1
+  - Position: {x: 8.39, y: 0, z: 9.47}
+    WaitTime: 1
+  - Position: {x: 6.82, y: 0, z: 6.65}
+    WaitTime: 1
+  - Position: {x: 3.55, y: 0, z: 5.83}
+    WaitTime: 1
+  - Position: {x: 3.84, y: 0, z: 1.2}
+    WaitTime: 1
+  IdleSpeed: 2.5
+  CurrentPatrolPosIndex: 1
+  WonderTimer: 3.5
+  last:
+    Position: {x: 0, y: 0, z: 0}
+    IsActive: 0
+  LKPchangeTolerance: 3
+  PeekDuration: 1.5
+  TimeBetweenPeeks: 1.25
+  LookAroundAngle: 50
+  AlarmedEnemy: 0
+  IsHiding: 0
+  peekPhase: 0
+  CluePosition: {x: 0, y: 0, z: 0}
+  InterplationSpeed: 7
+  AllyCallDelay: 1.5
+  CalledAllyNumber: 1

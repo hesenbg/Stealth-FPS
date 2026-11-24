@@ -27,7 +27,6 @@ public class EnemyAlarmState : EnemyState
         context.enemySight.TargetFullySeen -= OnPlayerSeen;
          
         context.enemyAIData.IsHiding = false;
-        context.agent.updateRotation = true;
         IsPeekAble = false;
 
         context.agent.ResetPath();
@@ -39,7 +38,6 @@ public class EnemyAlarmState : EnemyState
 
         NextState = EnemyStateMachine.EnemyState.Alarmed;
         context.enemyAIData.IsHiding = false;
-        context.agent.updateRotation = false;
 
         UpdateRole();
 
@@ -92,7 +90,7 @@ public class EnemyAlarmState : EnemyState
 
     private void LookLKP()
     {
-        context.UpdateDirection(EnemyManager.instance.LKP);
+        //context.UpdateDirection(EnemyManager.instance.LKP);
     }
 
     private void OnPlayerSeen(object sender, EventData e)

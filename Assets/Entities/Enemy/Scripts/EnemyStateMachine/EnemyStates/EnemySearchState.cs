@@ -12,7 +12,6 @@ public class EnemySearchState : EnemyState
     List<Vector3> covers;
     int coverIndex;
     bool ready;
-    bool done;
 
     EnemyStateMachine.EnemyState NextState = EnemyStateMachine.EnemyState.Search;
 
@@ -33,7 +32,6 @@ public class EnemySearchState : EnemyState
         NextState = EnemyStateMachine.EnemyState.Search;
 
         ready = false;
-        done = false;
 
         covers = EnemyManager.instance.GenerateCoverPos(3, 8f, context.parent.transform.position);
 
@@ -92,7 +90,6 @@ public class EnemySearchState : EnemyState
 
             if (coverIndex >= covers.Count)
             {
-                done = true;
                 NextState = EnemyStateMachine.EnemyState.Idle;
                 return;
             }

@@ -1,57 +1,12 @@
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
-using static EnemyEvents;
-
-[CustomEditor(typeof(EnemyManager))]
-public class YourClassNameEditor : Editor
-{
-    public override void OnInspectorGUI()
-    {
-        DrawDefaultInspector();
-
-        EnemyManager t = (EnemyManager)target;
-        if (GUILayout.Button("Generate Cover Positions"))
-        {
-            EnemyManager.instance.CoverPositions = t.GenerateCoverPos(EnemyManager.instance.numberofcovers
-                , EnemyManager.instance.range, EnemyManager.instance.FlankOriginSource.position);
-        }
-
-        if (GUILayout.Button("Preview Get Pos Around Player"))
-        {
-            t.GizmoDirectPos = t.GetPosAroundPlayerForDirect();
-        }
-
-        if (GUILayout.Button("Preview Peek Spot"))
-        {
-            if (t.PeekThreatSource != null && t.PeekOriginSource != null)
-            {
-                t.CoverObjects = new GameObject[t.coverParent.transform.childCount];
-                for (int i = 0; i < t.coverParent.transform.childCount; i++)
-                    t.CoverObjects[i] = t.coverParent.transform.GetChild(i).gameObject;
-
-                t.FindPeekSpot(
-                    t.PeekThreatSource.position,
-                    t.PeekOriginSource.position,
-                    t.PeekRange,
-                    out t.PeekData
-                );
-            }
-            else
-            {
-                Debug.LogWarning("Assign PeekThreatSource and PeekOriginSource to preview.");
-            }
-        }
-    }
-}
-
 public enum EnemyType { Guard, Protector, Sniper }
 
 public class EnemyManager : MonoBehaviour
 {
     public static EnemyManager instance;
-    [SerializeField] EnemyEvents[] enemies;
+    public EnemyEvents[] enemies {  get; private set; }
 
     [SerializeField] public List<Vector3> CoverPositions;
     [SerializeField] LayerMask CoverLayers;
@@ -71,37 +26,15 @@ public class EnemyManager : MonoBehaviour
 
     [SerializeField] float CloseDistance;
 
-    [Header("Peek Gizmo Preview")]
-    public Transform PeekThreatSource;
-    public Transform PeekOriginSource;
-    public float PeekRange = 10f;
-
-    [HideInInspector] public PeekData PeekData;
-    [HideInInspector] public bool GizmoPeekAvalibe;
-    [HideInInspector] public Vector3 GizmoBackwardsFromPlayer;
-    [HideInInspector] public Vector3 GizmoPeekSide;
-    [HideInInspector] public Vector3 GizmoPeekPositionSearchPosition;
-
-    [Header("Flank Gizmo Preview")]
-    public Transform FlankOriginSource;
-    public Transform FlankThreatSource;
-    public float FlankRange = 10f;
-    public float BehindDistance = 5f;
-
-    [HideInInspector] public Vector3 GizmoFlankPos;
-    [HideInInspector] public bool GizmoFlankViable;
-
-    [Header("Direct Pos Gizmo Preview")]
-
-    [HideInInspector] public Vector3 GizmoDirectPos;
-
     private void Awake()
     {
+        CheckEnemies();
         instance = this;
     }
 
     private void Start()
     {
+
         CoverObjects = new GameObject[coverParent.transform.childCount];
         for (int i = 0; i < coverParent.transform.childCount; i++)
             CoverObjects[i] = coverParent.transform.GetChild(i).gameObject;
@@ -166,8 +99,6 @@ public class EnemyManager : MonoBehaviour
         }
         BackwardsFromPlayer = snapped;
 
-        GizmoBackwardsFromPlayer = BackwardsFromPlayer;
-
         Vector3 CoverCenter = CoverCollider.bounds.center;
 
         Vector3 CoverToOrigin = (OriginPos - CoverCenter);
@@ -176,8 +107,6 @@ public class EnemyManager : MonoBehaviour
 
         Vector3 PeekSide = sideDot > 0 ? Cover.transform.right : -Cover.transform.right;
 
-        GizmoPeekSide = PeekSide;
-
         Vector3 extents = CoverCollider.bounds.extents;
 
         Vector3 absPeekSide = new Vector3(Mathf.Abs(PeekSide.x), Mathf.Abs(PeekSide.y), Mathf.Abs(PeekSide.z));
@@ -185,8 +114,6 @@ public class EnemyManager : MonoBehaviour
         float PeekPosOffsetFromCenter = Vector3.Dot(extents, absPeekSide) * 0.8f;
 
         Vector3 PeekPositionSearchPosition = CoverCenter + BackwardsFromPlayer * 2 + PeekSide * PeekPosOffsetFromCenter - BackwardsFromPlayer / 2;
-
-        GizmoPeekPositionSearchPosition = PeekPositionSearchPosition;
 
         if (!NavMesh.SamplePosition(PeekPositionSearchPosition, out NavMeshHit hit, 1f, NavMesh.AllAreas)) return Avalibe;
         if (!NavMesh.FindClosestEdge(hit.position, out hit, NavMesh.AllAreas)) return Avalibe;
@@ -222,7 +149,7 @@ public class EnemyManager : MonoBehaviour
             if (!NavMesh.SamplePosition(cover.transform.position + CoverSurface.normalized, out hit, 1.5f, NavMesh.AllAreas)) continue;
             if (!NavMesh.FindClosestEdge(hit.position, out hit, NavMesh.AllAreas)) continue;
 
-            coverposs.Add(hit.position * CoverDistance);
+            coverposs.Add(hit.position);
         }
         return coverposs;
     }
@@ -242,7 +169,6 @@ public class EnemyManager : MonoBehaviour
         {
             if (e.Getdata() == null ) continue;
             EnemyType type = e.Type;
-            if (type == EnemyType.Protector) continue;
 
             float dist = type == EnemyType.Sniper
                 ? Vector3.Distance(e.transform.position, pos)
@@ -353,8 +279,6 @@ public class EnemyManager : MonoBehaviour
         {
             if (e == Sender || e.Type == EnemyType.Protector) continue;
 
-            if (e.Type == EnemyType.Protector) continue;
-
             float dist = e.Type == EnemyType.Sniper
                 ? Vector3.Distance(e.transform.position, pos)
                 : GetNavMeshDistance(e.transform.position, pos);
@@ -378,7 +302,6 @@ public class EnemyManager : MonoBehaviour
         foreach (EnemyEvents e in enemies)
         {
             if (e == Caller) continue;
-            if (e.Type == EnemyType.Protector) continue;
             e.FireAlarm(new EventData(LKP, GetDirection(LKP)));
         }
     }
@@ -422,34 +345,4 @@ public class EnemyManager : MonoBehaviour
         return (pos - transform.position).normalized;
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = GizmoFlankViable ? Color.cyan : Color.red;
-
-        if (GizmoDirectPos != Vector3.zero)
-        {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(GizmoDirectPos, 0.3f);
-
-        }
-
-        if (GizmoFlankPos != Vector3.zero)
-            Gizmos.DrawWireSphere(GizmoFlankPos, 0.3f);
-
-        for (int i = 0; i < CoverPositions.Count; i++)
-            Gizmos.DrawWireSphere(CoverPositions[i], 0.5f);
-
-        if (GizmoPeekAvalibe)
-        {
-            Gizmos.color = Color.green;
-            Gizmos.DrawWireSphere(PeekData.CoverPos, 0.3f);
-            Gizmos.DrawRay(PeekData.CoverPos, PeekData.PeekDirection.normalized);
-        }
-        else
-        {
-            Gizmos.color = Color.red;
-            if (PeekData.CoverPos != Vector3.zero)
-                Gizmos.DrawWireSphere(PeekData.CoverPos, 0.3f);
-        }
-    }
 }

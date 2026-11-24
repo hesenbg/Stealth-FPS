@@ -34,7 +34,7 @@ public class EnemyIdleState : EnemyState
 
         context.agent.SetDestination(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex]);
 
-        while (!context.CheckArrivedSight(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex], 0.2f))
+        while (!context.CheckArrivedPoint(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex], 0.01f))
             yield return null;
 
         HasCheckAroundEnded = true;
@@ -58,13 +58,17 @@ public class EnemyIdleState : EnemyState
     {
         context.healthManager.data = context.enemyAIData;
 
+        context.enemyAIData.CurrentPatrolPosIndex = 0;
+
         TransformLocalToWorld();
         context.enemyAIData.ResetData();
+
+        context.events.Type = context.enemyAIData.type;
     }
 
     public override void OnStateUpdate()
     {
-        if (context.enemyAIData.IsStill)
+        if (context.events.Type == EnemyType.Protector)
             Hold();
         else
             Patrul();
@@ -80,7 +84,7 @@ public class EnemyIdleState : EnemyState
         if (!HasCheckAroundEnded) return;
 
 
-        if (context.CheckArrivedSight(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex], 0.2f))
+        if (context.CheckArrivedPoint(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex], 0.01f))
         {
             HasCheckAroundEnded = false;
             float waitTime = context.enemyAIData.PatrolPositions[context.enemyAIData.CurrentPatrolPosIndex].WaitTime;
@@ -117,5 +121,3 @@ public class EnemyIdleState : EnemyState
         context.enemyAIData.CluePosition = e.GetPos();
     }
 }
-//Debug.Log(sorted[i].e.GetComponentInParent<EnemyStateMachine>().name);
-//sorted[i].e.FireClueFound(new EventData(pos, GetDirection(pos)));

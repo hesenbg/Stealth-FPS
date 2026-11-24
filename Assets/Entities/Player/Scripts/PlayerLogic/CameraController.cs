@@ -5,6 +5,7 @@ public class CameraController : MonoBehaviour
     public float MouseX;
     public float MouseY;
     [SerializeField] float MouseSensitivity;
+
     [SerializeField] Transform PlayerTransform;
     [Header("Input Control")]
     [SerializeField] KeyCode toggleLookKey = KeyCode.Tab;
@@ -12,15 +13,16 @@ public class CameraController : MonoBehaviour
     float Xrotation;
     Vector3 TargetLocation;
 
-    Rigidbody rb;
-
-    private void Start()
-    {
-        rb = PlayerTransform.gameObject.GetComponent<Rigidbody>();
-    }
-
     private void Update()
     {
+        if (GameManager.instance.settings.IsGamePaused)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+
+        }
+
         if (Input.GetKeyDown(toggleLookKey))
             lookEnabled = !lookEnabled;
 
@@ -36,7 +38,7 @@ public class CameraController : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             MouseX = 0f;
-            MouseY = 0f;
+             MouseY = 0f;
         }
 
         ApplyRotation();
@@ -44,8 +46,8 @@ public class CameraController : MonoBehaviour
 
     void GetMouseCoordinates()
     {
-        MouseX = Input.GetAxisRaw("Mouse X") * MouseSensitivity;
-        MouseY = Input.GetAxisRaw("Mouse Y") * MouseSensitivity;
+        MouseX = Input.GetAxisRaw("Mouse X") * GameManager.instance.settings.Senitivity;
+        MouseY = Input.GetAxisRaw("Mouse Y") * GameManager.instance.settings.Senitivity;
     }
 
     void UpdateRotation()

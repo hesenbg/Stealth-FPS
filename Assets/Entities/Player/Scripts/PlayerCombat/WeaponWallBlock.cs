@@ -13,7 +13,7 @@ public class WeaponWallBlock : MonoBehaviour
     [Header("Rig & Smoothing")]
     [SerializeField] Rig weaponPullRig;
     [SerializeField] float weightSpeed = 8f;
-    [SerializeField] float MinWeightBlock; // minimum weight for consider it to be 
+    [SerializeField] float MinWeightBlock; // minimum weight for consider it to be 0
 
     [Header("Procedural Transformation")]
     [SerializeField] Transform targetTransform;
@@ -45,18 +45,26 @@ public class WeaponWallBlock : MonoBehaviour
         }
     }
 
-    void Update()
+    private void CheckBlocked()
     {
+
+
         //Detection
         wasBlocked = Physics.SphereCast(
-            CastSource.position+PosOffset,
+            CastSource.position + PosOffset,
             sphereRadius,
             CastSource.forward,
             out lastHit,
             maxDistance
-            ,BlockAble
-            ,QueryTriggerInteraction.Ignore
+            , BlockAble
+            , QueryTriggerInteraction.Ignore
         );
+    }
+    
+
+    void Update()
+    {
+        CheckBlocked();
 
         //Weight Calculation
         float targetWeight = 0f;

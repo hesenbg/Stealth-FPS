@@ -15,6 +15,7 @@ public class SmokeNade : BaseNade
 
     public void ExecuteNadeLogic()
     {
+
     }
 
     public override void Init()
@@ -28,6 +29,7 @@ public class SmokeNade : BaseNade
     public override void OnNadeUpdate()
     {
         if (!smokeActive) return;
+
 
         HashSet<ObservableObject> currentObjects = new HashSet<ObservableObject>();
 

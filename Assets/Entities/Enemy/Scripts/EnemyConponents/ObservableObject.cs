@@ -1,12 +1,9 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 public enum ObservableType { Hostile, Clue }
 
 public class ObservableObject : MonoBehaviour
 {
-
-
     public Transform Transform { get; private set; }
     public ObservableType Type { get; private set; }
     public int Priority { get;private set; }
@@ -31,12 +28,22 @@ public class ObservableObject : MonoBehaviour
         Observability = GetObservability();
     }
 
+
     public float GetObservability()
     {
+
         if (modifiers.Count == 0 ) return BaseObservability;
+
+        int minLowObsCount = 0;
+
         float TotalMultipiler = 1f;
         foreach(var modifier in modifiers)
         {
+            if(modifier.Value <1f)
+                minLowObsCount++;
+
+            if (minLowObsCount >= 2)
+                return 0f;
             TotalMultipiler *=  modifier.Value;
         }
         return TotalMultipiler*BaseObservability;

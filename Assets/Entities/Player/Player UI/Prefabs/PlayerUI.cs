@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 public class PlayerUI : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class PlayerUI : MonoBehaviour
     [Header("Observability")]
     [SerializeField] ObservableObject ObservableObject;
     [SerializeField] Slider ObservabilityBar;
+
+    [Header("Night vision")]
+    [SerializeField] Slider NightVision;
+    [SerializeField] NightVisionController NightVisionController;
 
     [Header("Grenade")]
     [SerializeField] ThrowAbleLogic ThrowAbleLogic;
@@ -41,17 +46,22 @@ public class PlayerUI : MonoBehaviour
         PlayerDamage.color = new Color(1f, 1f, 1f, 0f);
     }
 
-    void UpdateHealthAndObservability()
+    void UpdateInformationBars()
     {
         HealthBar.value = Mathf.Lerp(HealthBar.value, (float)HealthManager.CurrentHealth / HealthManager.MaxHealth, Time.deltaTime * 5f);
         ObservabilityBar.value = Mathf.Lerp(ObservabilityBar.value, ObservableObject.GetObservability(), Time.deltaTime * 5f);
+        NightVision.value = Mathf.Lerp(NightVision.value, NightVisionController.ChargeAmount/100, Time.deltaTime * 5f);
     }
+
+    public bool IsCanvasActive => PlayerUIcanvas.isActiveAndEnabled;
+
 
     private void Update()
     {
-        UpdateCross();
-        UpdateHealthAndObservability();
+        PlayerUIcanvas.gameObject.SetActive(!GameManager.instance.settings.IsGamePaused);
 
+        UpdateCross();
+        UpdateInformationBars();
         UpdateNadeUI();
     }
 

@@ -126,6 +126,6 @@ MonoBehaviour:
   HeadHitSound: {fileID: 8300000, guid: e9b8b0df3b70f5c43b09b60759144be0, type: 3}
   BodyHitVolume: 1
   HeadHitVolume: 1
-  EnemyFootStep: {fileID: 0}
-  GuardShoot: {fileID: 0}
-  SniperShoot: {fileID: 0}
+  EnemyFootStep: {fileID: 8300000, guid: 39c32389158b8d648a8d237d18f75c74, type: 3}
+  GuardShoot: {fileID: 8300000, guid: b13395e10dfdb2e4c99c16702c60f87c, type: 3}
+  SniperShoot: {fileID: 8300000, guid: 3450636928565f24ba5718d360d41d83, type: 3}

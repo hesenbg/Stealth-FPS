@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1523357229377836547
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 325913299273545348}
+  - component: {fileID: 809964745465981711}
+  - component: {fileID: 3295461877727163515}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &325913299273545348
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523357229377836547}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.91735, y: 0.20001, z: -15.4962}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &809964745465981711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523357229377836547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf0ec7f8e3c04f448b3e58f7059a4624, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  settings: {fileID: 11400000, guid: 63d6e6df13215e54e962ef9052436e97, type: 2}
+  NextSceneIndex: 0
+  LastResult: 0
+  NumberOfEnemies: 0
+  NumberOfKills: 0
+  NumberOfBodyShots: 0
+  NumberOfHS: 0
+  ResultScreen: {fileID: 0}
+  PlayerIconPosScale: 14
+  PlayerIconTransform: {fileID: 0}
+  MapUI: {fileID: 0}
+  HasWon: 0
+  HSratio: 0
+  KillRatio: 0
+  StealthScore: 0
+  HasEnemiesNotified: 0
+--- !u!114 &3295461877727163515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523357229377836547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96b82e84fedff674587691d3678ff830, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentSFX
+  FlashBang: {fileID: 8300000, guid: d3957096bd5127f44a9ea8491550d1a8, type: 3}
+  Smoke: {fileID: 8300000, guid: 34c6a0af2ca55934eab5bc7315442cc5, type: 3}
+  GlassBreak: {fileID: 8300000, guid: 8ed9d9195a386274587b096d4604cfa4, type: 3}
+  StoneDrop: {fileID: 8300000, guid: 1d5f6e3dd34c6e64aa5d06a4c21c26ac, type: 3}
+  FlashBangVolume: 0.7
+  SmokeVolume: 0.45
+  GlassBreakVolume: 1
+  StoneDropVolume: 1

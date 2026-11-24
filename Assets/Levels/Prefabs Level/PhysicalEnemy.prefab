@@ -2365,7 +2365,7 @@ MonoBehaviour:
   EnemyHealthManager: {fileID: 7254455207308196756}
   EnemyCombat: {fileID: 3318857002931167560}
   agent: {fileID: 329848211984721419}
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: 85cccf547536e1344b5bfeecefb2c721, type: 2}
   Parent: {fileID: 4258213538671132276}
   events: {fileID: 5775163371849396479}
   anim: {fileID: 8965825851211000777}
@@ -2382,32 +2382,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AwarenessFSM
   Idle:
-    SightRange: 5
+    SightRange: 10
     AwarenessSpeed: 8
     Angle: 45
     AllyCallSpeed: 2
     AllyCallNumber: 2
-    AudioDetetctionRange: 2
+    AudioDetetctionRange: 8
     MovementSpeed: 0.7
+    ClearSightThreshold: 1
   Suspicious:
-    SightRange: 7
+    SightRange: 13
     AwarenessSpeed: 15
     Angle: 50
     AllyCallSpeed: 2
     AllyCallNumber: 2
-    AudioDetetctionRange: 2
+    AudioDetetctionRange: 10
     MovementSpeed: 1.3
+    ClearSightThreshold: 3.5
   Alarmed:
-    SightRange: 15
+    SightRange: 24
     AwarenessSpeed: 20
     Angle: 65
     AllyCallSpeed: 1
     AllyCallNumber: 3
-    AudioDetetctionRange: 5
+    AudioDetetctionRange: 13
     MovementSpeed: 1.5
+    ClearSightThreshold: 6
   TransitionSpeed: 2
   SnapAccuracy: 0.01
   UI: {fileID: 5538839705326932465}
+  LightObject: {fileID: 0}
   CurrentParams:
     SightRange: 0
     AwarenessSpeed: 0
@@ -2416,6 +2420,7 @@ MonoBehaviour:
     AllyCallNumber: 0
     AudioDetetctionRange: 0
     MovementSpeed: 0
+    ClearSightThreshold: 0
   CurrentAwarnessState: 0
 --- !u!1 &4351206974435964939
 GameObject:
@@ -3566,8 +3571,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6997766433643833862}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: -0.00000039255247, y: 0.49214554, z: 0.01473511}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 0.00000005820766, y: 0.49214542, z: 0.014733843}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4132,7 +4137,7 @@ Light:
     serializedVersion: 2
     m_Bits: 8193
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 2
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 0
@@ -4297,11 +4302,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93b210f89053da74d9b2a0c6d99ac5e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatLogic
-  FireRate: 2
+  TimeBetweenShots: 2.5
   TargetLayer:
     serializedVersion: 2
     m_Bits: 8
-  damage: 25
+  damage: 80
 --- !u!114 &5538839705326932465
 MonoBehaviour:
   m_ObjectHideFlags: 0

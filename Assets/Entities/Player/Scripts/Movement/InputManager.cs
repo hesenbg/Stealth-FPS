@@ -44,9 +44,11 @@ public class InputManager : MonoBehaviour
     public enum GunState { Idle, Blocked, Reload, ADS }
 
     private bool isReverting = false;
-    private bool IsCrouching = false;
-    private MovementLogic.MovementState lastMovementState;
+    [SerializeField] private bool IsCrouching = false;
+    public MovementLogic.MovementState lastMovementState { get ; private set; }
     private GunState lastGunState;
+
+    public MovementLogic.MovementState CurrentMovementState => playerMovementLogic.CurrentMovementState;
 
     private void Start()
     {
@@ -78,14 +80,20 @@ public class InputManager : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.instance.LastResult != GameResult.NotEnded || GameManager.instance.settings.IsGamePaused)
+        {
+            playerAnimationLogic.ResetAnimation();
+            return;
+        }
+
         UpdateMovement(); 
         UpdateCombat();
         FireTriggerState();
-
         PickUpItems();
-
         ApplyHeal();
     }
+
+    public bool GetIsCrouching => IsCrouching;
 
     private void ApplyHeal()
     {
@@ -410,10 +418,10 @@ public class InputManager : MonoBehaviour
         TakeInput();
         playerMovementLogic.MoveInput = new Vector2(CurrentDirection.x, CurrentDirection.z);
         Crouch();
-        Idle();
         Walk();
         Jump();
         Run();
+        Idle();
         playerAnimationLogic.PlayMovementAnimations(playerMovementLogic.CurrentMovementState, playerMovementLogic.CurrentVelocity.magnitude);
     }
 }

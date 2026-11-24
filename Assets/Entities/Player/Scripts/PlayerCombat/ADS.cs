@@ -6,7 +6,7 @@ public class ADS : MonoBehaviour
     [SerializeField] Transform ADSpos;
     [SerializeField] Transform RigParent;
 
-    float Weight;
+    [SerializeField] float Weight;
     Vector3 Position;
 
     [Header("Settings")]
@@ -14,8 +14,6 @@ public class ADS : MonoBehaviour
     [SerializeField] float maxWeight = 1f;
     [SerializeField] float minWeight = 0f;
     [SerializeField] float zoomFOV = 40f;
-
-    [SerializeField] AnimationCurve InterpolationCurve;
 
     Vector3 originalLocalPos;
     float originalFOV;

@@ -55,7 +55,7 @@ public class EnemyStateMachineContext
 
     public bool CheckArrivedPoint(Vector3 targetpos, float Accuracy)
     {
-        return Vector3.Distance(parent.transform.position, targetpos)-1.7f < Accuracy;
+        return Vector3.Distance(parent.transform.position, targetpos)-0.5f < Accuracy;
     }
 
 

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7b6147b942d83543a2e407ed84b1281, type: 3}
+  m_Name: Settings
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsData
+  senitivity: 0.5
+  isVsyncEnabled: 0
+  aiSound: 1
+  playerSounds: 1
+  IsGamePaused: 1
+  data: {fileID: 11400000}
+  Senitivity: 0
+  IsVsyncEnabled: 0
+  AIsound: 1
+  PlayerSounds: 0.6079191
+  EnvirementSounds: 0.6079191

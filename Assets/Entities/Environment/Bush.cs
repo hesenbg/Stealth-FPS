@@ -2,11 +2,15 @@ using UnityEngine;
 
 public class Bush : MonoBehaviour
 {
+    [SerializeField] float bushObs;
+
+    [SerializeField] string Key;
+
     private void OnTriggerEnter(Collider other)
     {
         if(other.gameObject.TryGetComponent<ObservableObject>(out ObservableObject obs))
         {
-            obs.AddModifier(gameObject.name, 0f);
+            obs.AddModifier(Key, bushObs);
         }
     }
 
@@ -14,7 +18,7 @@ public class Bush : MonoBehaviour
     {
         if (other.gameObject.TryGetComponent<ObservableObject>(out ObservableObject obs))
         {
-            obs.RemoveModifier(gameObject.name);
+            obs.RemoveModifier(Key);
         }
     }
 }

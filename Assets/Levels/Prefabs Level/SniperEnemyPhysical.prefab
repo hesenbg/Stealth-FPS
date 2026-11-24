@@ -5814,7 +5814,7 @@ GameObject:
   - component: {fileID: 2293187245124982613}
   m_Layer: 8
   m_Name: Body
-  m_TagString: Body
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8952,7 +8952,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93b210f89053da74d9b2a0c6d99ac5e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatLogic
-  FireRate: 2
+  TimeBetweenShots: 3.5
   TargetLayer:
     serializedVersion: 2
     m_Bits: 8

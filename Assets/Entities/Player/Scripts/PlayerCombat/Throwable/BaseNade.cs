@@ -85,6 +85,8 @@ public abstract class BaseNade : MonoBehaviour
         if (NadeEffect == null) return;
 
         Instantiate(NadeEffect, transform.position, Quaternion.Euler(-90f, 0f, 0f));
+
+        EnvironmentSFX.Instance.PlaySmokeNade(transform.position);
     }
 
     protected void DisableNadePhysics()

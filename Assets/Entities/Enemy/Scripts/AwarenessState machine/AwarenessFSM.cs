@@ -15,6 +15,7 @@ public class AwarenessFSM : MonoBehaviour
         public float AllyCallNumber;
         public float AudioDetetctionRange;
         public float MovementSpeed;
+        public float ClearSightThreshold;
 
         public static EnemyAwarnesParams Zero()
         {
@@ -27,6 +28,7 @@ public class AwarenessFSM : MonoBehaviour
                 AllyCallNumber = 0f,
                 AudioDetetctionRange = 0f,
                 MovementSpeed = 0f,
+                ClearSightThreshold = 0f,
             };
         }
 
@@ -41,6 +43,7 @@ public class AwarenessFSM : MonoBehaviour
                 AllyCallNumber = Mathf.Lerp(a.AllyCallNumber, b.AllyCallNumber, t),
                 AudioDetetctionRange = Mathf.Lerp(a.AudioDetetctionRange, b.AudioDetetctionRange, t),
                 MovementSpeed = Mathf.Lerp(a.MovementSpeed, b.MovementSpeed, t),
+                ClearSightThreshold = Mathf.Lerp(a.ClearSightThreshold, b.ClearSightThreshold, t),
             };
         }
 
@@ -53,7 +56,8 @@ public class AwarenessFSM : MonoBehaviour
                 Mathf.Abs(a.AllyCallSpeed - b.AllyCallSpeed),
                 Mathf.Abs(a.AllyCallNumber - b.AllyCallNumber),
                 Mathf.Abs(a.AudioDetetctionRange - b.AudioDetetctionRange),
-                Mathf.Abs(a.MovementSpeed - b.MovementSpeed)
+                Mathf.Abs(a.MovementSpeed - b.MovementSpeed),
+                Mathf.Abs(a.ClearSightThreshold - b.ClearSightThreshold)
             );
         }
     }
@@ -66,12 +70,14 @@ public class AwarenessFSM : MonoBehaviour
 
     [SerializeField] EnemyUI UI;
 
+    [SerializeField] GameObject LightObject;
+
     public EnemyAwarnesParams CurrentParams;
     EnemyStateMachine.EnemyState currentEnemyState;
 
-    public enum AwarnessState {Idle, Suspicious, Alarmed}
+    public enum AwarnessState { Idle, Suspicious, Alarmed }
 
-    public AwarnessState CurrentAwarnessState= AwarnessState.Idle;
+    public AwarnessState CurrentAwarnessState = AwarnessState.Idle;
 
     public bool IsIdle()
     {
@@ -80,8 +86,11 @@ public class AwarenessFSM : MonoBehaviour
 
     private void Start()
     {
-        UI = GetComponentInChildren<EnemyUI>(); 
+        UI = GetComponentInChildren<EnemyUI>();
         fsm = GetComponent<EnemyStateMachine>();
+
+        LightObject = GetComponentInChildren<Light>().gameObject;
+
         data = fsm.context.enemyAIData;
         data.CurrentAwarenessState = Idle;
         currentEnemyState = fsm.Current;
@@ -92,6 +101,24 @@ public class AwarenessFSM : MonoBehaviour
         currentEnemyState = fsm.Current;
         UpdateStates();
         ApplyStates();
+        UpdateLight();
+    }
+
+    private void UpdateLight()
+    {
+        if (fsm.context.enemyAIData.type == EnemyType.Guard)
+        {
+            LightObject.SetActive(true);
+            return;
+        }
+
+        if (CurrentAwarnessState == AwarnessState.Alarmed)
+        {
+            LightObject.SetActive(true);
+            return;
+        }
+
+        LightObject.SetActive(false);
     }
 
     private void ApplyStates()

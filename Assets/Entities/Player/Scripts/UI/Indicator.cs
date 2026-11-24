@@ -15,6 +15,11 @@ public class Indicator : MonoBehaviour
 
     public void UpdateIndicator(float AwarenessValue, float max, float Angle)
     {
+        if (!PlayerComponents.Instance.PlayerUI.IsCanvasActive)
+        {
+            return;
+        }
+
         parent.transform.rotation = Quaternion.Euler(0f, 0f, Angle);
 
         image.material.SetFloat("_Width", AwarenessValue / max);

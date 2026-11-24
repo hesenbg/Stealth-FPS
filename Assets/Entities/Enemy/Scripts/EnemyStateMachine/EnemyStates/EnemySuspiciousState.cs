@@ -60,7 +60,10 @@ public class EnemySuspiciousState : EnemyState
         context.events.AlarmEvent -= OnAlarmEvent;
 
         context.agent.ResetPath();
-        context.enemyAIData.ResetData();
+
+        if (NextState == EnemyStateMachine.EnemyState.Idle)
+            context.enemyAIData.ResetData();
+
         yield break;
     }
 

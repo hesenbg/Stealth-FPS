@@ -12,14 +12,39 @@ public class EnemyVisualAudios : MonoBehaviour
     [SerializeField] AudioClip BodyHitSound;
     [SerializeField] AudioClip HeadHitSound;
 
-    [Range(0f, 1f)][SerializeField] float BodyHitVolume = 1f;
-    [Range(0f, 1f)][SerializeField] float HeadHitVolume = 1f;
 
     [SerializeField] AudioClip EnemyFootStep;
 
     [SerializeField] AudioClip GuardShoot;
 
     [SerializeField] AudioClip SniperShoot;
+
+    [Range(0f, 1f)][SerializeField] float BodyHitVolume = 1f;
+    [Range(0f, 1f)][SerializeField] float HeadHitVolume = 1f;
+    [SerializeField] float GunHitSound;
+
+    float baseBodyHitVolume, baseHeadHitVolume, baseGunHitSound;
+
+    private void Start()
+    {
+        baseBodyHitVolume = BodyHitVolume;
+        baseHeadHitVolume = HeadHitVolume;
+        baseGunHitSound = GunHitSound;
+
+        ApplySettings();
+    }
+
+    private void FixedUpdate()
+    {
+        ApplySettings();
+    }
+
+    public void ApplySettings()
+    {
+        BodyHitVolume = baseBodyHitVolume * GameManager.instance.settings.AIsound;
+        HeadHitVolume = baseHeadHitVolume * GameManager.instance.settings.AIsound;
+        GunHitSound = baseGunHitSound * GameManager.instance.settings.AIsound;
+    }
 
     public void PlayFootStep(Vector3 pos)
     {
@@ -50,13 +75,13 @@ public class EnemyVisualAudios : MonoBehaviour
 
     public void PlayPistolFireSound(Vector3 pos)
     {
-        AudioSource.PlayClipAtPoint(GuardShoot, pos);
+        AudioSource.PlayClipAtPoint(GuardShoot, pos,GunHitSound);
     }
 
 
     public void PlaySniperFireSound(Vector3 pos)
     {
-        AudioSource.PlayClipAtPoint(SniperShoot, pos);
+        AudioSource.PlayClipAtPoint(SniperShoot, pos, GunHitSound);
     }
 
     public void PlayDeathSound(Vector3 pos)

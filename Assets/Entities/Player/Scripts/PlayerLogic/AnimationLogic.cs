@@ -34,6 +34,11 @@ public class AnimationLogic : MonoBehaviour
         Animator.SetBool("IsRunning", State == MovementLogic.MovementState.Run);
     }
 
+    public void ResetAnimation()
+    {
+        Animator.Rebind();
+    }
+
 
     public void CrouchAnimation(bool IsCrouching)
     {

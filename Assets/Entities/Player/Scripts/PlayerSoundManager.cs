@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerSoundManager : MonoBehaviour
 {
     public static PlayerSoundManager instance { get; private set; }
+
     [Header("Hearable data")]
     [SerializeField] HearableObject WalkHearable;
     [SerializeField] HearableObject RunHearable;
@@ -47,7 +48,39 @@ public class PlayerSoundManager : MonoBehaviour
     [SerializeField] float ReloadVolume;
 
     float stepTimer =0;
-    int stepIndex; 
+    int stepIndex;
+
+    float baseJumpVolume, baseLandVolume, baseShootVolume, baseStepVolume;
+    float baseKnifeSlashVolume, baseKnifeStabVolume, baseReloadVolume;
+
+    private void Start()
+    {
+        baseJumpVolume = JumpVolume;
+        baseLandVolume = LandVolume;
+        baseShootVolume = ShootVolume;
+        baseStepVolume = StepVolume;
+        baseKnifeSlashVolume = KnifeSlashVolume;
+        baseKnifeStabVolume = KnifeStabVolume;
+        baseReloadVolume = ReloadVolume;
+
+        ApplySettings();
+    }
+
+    private void FixedUpdate()
+    {
+        ApplySettings();
+    }
+
+    private void ApplySettings()
+    {
+        JumpVolume = baseJumpVolume * GameManager.instance.settings.PlayerSounds;
+        LandVolume = baseLandVolume * GameManager.instance.settings.PlayerSounds;
+        ShootVolume = baseShootVolume * GameManager.instance.settings.PlayerSounds;
+        StepVolume = baseStepVolume * GameManager.instance.settings.PlayerSounds;
+        KnifeSlashVolume = baseKnifeSlashVolume * GameManager.instance.settings.PlayerSounds;
+        KnifeStabVolume = baseKnifeStabVolume * GameManager.instance.settings.PlayerSounds;
+        ReloadVolume = baseReloadVolume * GameManager.instance.settings.PlayerSounds;
+    }
 
     void Awake()
     {
@@ -58,7 +91,6 @@ public class PlayerSoundManager : MonoBehaviour
         }
         instance = this;
     }
-
     public void PlayKnifeSlash(Vector3 pos)
     {
         AudioSource.PlayClipAtPoint(KnifeSlash, pos, KnifeSlashVolume);

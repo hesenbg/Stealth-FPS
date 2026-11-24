@@ -18,6 +18,9 @@ public class FlashNade : BaseNade
 
     void ApplyEffect()
     {
+
+        EnvironmentSFX.Instance.PlayFlashNadeSFX(transform.position);
+
         Effecteds = Physics.OverlapSphere(transform.position, EffectRadius, EffectMask, QueryTriggerInteraction.Ignore);
 
         foreach (Collider col in Effecteds)

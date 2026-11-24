@@ -21,6 +21,9 @@ public class DistractionObject : BaseNade
 
     public override void OnTouchGround(object sender, EventArgs e)
     {
+
+        EnvironmentSFX.Instance.PlayRockDrop(transform.position);
+
         EnemyManager.instance.AlertClosestOnSuspiciousEvent(transform.position, hearable);
         Destroy(gameObject);
     }

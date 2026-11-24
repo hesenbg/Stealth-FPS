@@ -15,7 +15,7 @@ MonoBehaviour:
   shootDelay: 0.4
   trace: {fileID: 442907835465362069, guid: a0cc2fe8927ef4748949a6fb1ea926e1, type: 3}
   adsShootSpeed: 0.8
-  magazine: 5
+  magazine: 15
   totalAmmo: 0
   reloadTime: 1.4
   baseDamage: 40
@@ -23,13 +23,13 @@ MonoBehaviour:
   recoilRecoverySpeed: 0.4
   recoilBuildupSpeed: 1.5
   heatDecayDelay: 0.5
-  heatDecayRate: 1
+  heatDecayRate: 2
   recoilPattern:
   - {x: 0.01, y: 0.005}
-  - {x: 0.05, y: 0.05}
+  - {x: 0.03, y: 0.05}
+  - {x: 0.05, y: 0.06}
   - {x: 0.1, y: 0.08}
-  - {x: 0.15, y: 0.1}
-  - {x: 0.2, y: 0.15}
+  - {x: 0.12, y: 0.1}
   recoilPatternNegativeRandomness:
     serializedVersion: 2
     m_Curve:

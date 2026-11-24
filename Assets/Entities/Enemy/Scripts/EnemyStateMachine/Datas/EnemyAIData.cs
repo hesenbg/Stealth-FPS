@@ -45,10 +45,7 @@ public class EnemyAIData : ScriptableObject
 {
     [Header("Awareness")]
     public EnemyAwarnesParams CurrentAwarenessState;
-
-    [Header("General")]
-    public bool IsStill = false;
-    public bool IsProtector = false;
+    public EnemyType type;
 
     [Header("Idle State")]
     public PatrolPoint[] PatrolPositions;

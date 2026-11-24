@@ -3,6 +3,9 @@ using System.Collections;
 using System;
 public class ShootLogic : MonoBehaviour
 {
+    public static Action OnHS;
+    public static Action OnBodyShot;
+
     [SerializeField] CombatData data;
     [SerializeField] Transform Origin;
     [SerializeField] LayerMask mask;
@@ -96,20 +99,22 @@ public class ShootLogic : MonoBehaviour
             if (hit.collider.CompareTag("Untagged"))
             {
                 Instantiate(data.Trace, hit.point + (hit.normal * 0.001f),Quaternion.FromToRotation(Vector3.up, hit.normal)* Quaternion.Euler(new Vector3(90,0,0))); //
-                return;
             }
             if (hit.collider.CompareTag("Head"))
             {
                 EnemyHealthManager hm = hit.collider.GetComponentInParent<EnemyHealthManager>();
                 if (hm == null) Debug.LogWarning($"HealthManager missing on parent of {hit.collider.name}", hit.collider.gameObject);
                 else hm.ApplyDamage(data.BaseDamage,data.HsMultipiler,hit.point);
+
+                OnHS?.Invoke();
                 return;
             }
             if (hit.collider.CompareTag("Body"))
             {
                 EnemyHealthManager hm = hit.collider.GetComponentInParent<EnemyHealthManager>();
                 hm.ApplyDamage(data.BaseDamage,1f,hit.point);
-                hit.collider.GetComponentInParent<EnemyStateMachine>().context.events.FireClueFound(new EventData(transform.position,-transform.forward));
+                hit.collider.GetComponentInParent<EnemyStateMachine>()?.context.events.FireClueFound(new EventData(transform.position,-transform.forward));
+                OnBodyShot?.Invoke();
                 return;
             }
         }

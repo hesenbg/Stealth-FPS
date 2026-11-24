@@ -1,8 +1,7 @@
-using System.Collections;
 using UnityEngine;
 public class PlayerHealthManager : HealthManager
 {
-
+    public bool IsPlayerDead {  get; private set; }
 
     protected override void Start()
     {
@@ -17,7 +16,7 @@ public class PlayerHealthManager : HealthManager
 
     public override void OnDeath()
     {
-        
+        IsPlayerDead = true;
     }
 
     public override void OnDamage(float damage, Vector3 pos)
