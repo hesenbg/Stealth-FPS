@@ -8955,7 +8955,7 @@ MonoBehaviour:
   TimeBetweenShots: 3.5
   TargetLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 4294967295
   damage: 40
 --- !u!1 &8589646686251340027
 GameObject:

@@ -14,6 +14,14 @@ public class Bush : MonoBehaviour
         }
     }
 
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.TryGetComponent<ObservableObject>(out ObservableObject obs))
+        {
+            obs.AddModifier(Key, bushObs);
+        }
+    }
+
     private void OnTriggerExit(Collider other)
     {
         if (other.gameObject.TryGetComponent<ObservableObject>(out ObservableObject obs))

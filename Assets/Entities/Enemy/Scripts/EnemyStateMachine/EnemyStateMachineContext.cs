@@ -97,6 +97,16 @@ public class EnemyStateMachineContext
         agent.velocity = Vector3.zero;
     }
 
+    public bool SetDestination(Vector3 target, EnemyStateMachine.EnemyState? state = null)
+    {
+        if (target == Vector3.zero || target.sqrMagnitude < 0.0001f)
+        {
+            string stateName = state.HasValue ? state.Value.ToString() : (coreSFM != null ? coreSFM.Current.ToString() : "Unknown");
+            Debug.LogWarning($"[EnemyStateMachine] SetDestination called with (0,0,0) on '{parent.name}' in state '{stateName}'!", parent);
+        }
+        return agent.SetDestination(target);
+    }
+
 
     // turns enemy to the given direction
     public bool UpdateDirection(Vector3 Position)

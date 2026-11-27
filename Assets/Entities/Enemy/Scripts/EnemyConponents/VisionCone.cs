@@ -45,6 +45,7 @@ public class VisionCone : MonoBehaviour
     private Indicator SightIndicator;
     private ObservableObject MainTargetedObject;
     private ObservableObject previousTarget;
+    private EventData lastSightData;
     private float smoothedAngle;
     private enum TargetType { Player, DeadBody }
     #endregion
@@ -58,7 +59,13 @@ public class VisionCone : MonoBehaviour
     private void Start()
     {
         if (data == null)
-            data = GetComponentInParent<EnemyStateMachine>().context.enemyAIData;
+        {
+            EnemyStateMachine esm = GetComponentInParent<EnemyStateMachine>();
+            if (esm != null)
+                data = esm.context.enemyAIData;
+            else
+                data = GetComponentInParent<SniperStateMachine>()?.context.GetData;
+        }
     }
 
     private void Update()
@@ -92,15 +99,16 @@ public class VisionCone : MonoBehaviour
 
         foreach (Collider target in Targets)
         {
+            if (!target.TryGetComponent<ObservableObject>(out ObservableObject observable)) continue;
+            if (observable.HasSeen) continue;
+            if (observable.GetObservability() == 0 && Vector3.Distance(transform.position, observable.transform.position) >= data.CurrentAwarenessState.ClearSightThreshold) continue;
+
             Vector3 direction = (target.transform.position - transform.position).normalized;
             forwardCos = MathFunc.ForwardSight(direction, transform.forward);
-            inCone = forwardCos > ForwardMin && forwardCos < data.CurrentAwarenessState.Angle;
+            inCone = forwardCos >= ForwardMin && forwardCos < data.CurrentAwarenessState.Angle;
 
             if (!inCone) continue;
             if (!CheckInSight(target.gameObject)) continue;
-            if (!target.TryGetComponent<ObservableObject>(out ObservableObject observable)) continue;
-            if (observable.GetObservability() == 0 && Vector3.Distance(transform.position, observable.transform.position) >= data.CurrentAwarenessState.ClearSightThreshold) continue;
-            if (observable.HasSeen) continue;
 
             if (highestPriority == null || observable.Priority < highestPriority.Priority)
                 highestPriority = observable;
@@ -116,7 +124,7 @@ public class VisionCone : MonoBehaviour
         if (Physics.Raycast(transform.position, direction, out RaycastHit hit,
             data.CurrentAwarenessState.SightRange, CheckMask, QueryTriggerInteraction.Collide))
         {
-            if (hit.collider.gameObject == InSightObject)
+            if (hit.collider.gameObject == InSightObject || hit.collider.transform.IsChildOf(InSightObject.transform))
                 return true;
         }
         return false;
@@ -124,6 +132,9 @@ public class VisionCone : MonoBehaviour
 
     void UpdateAwareness()
     {
+        if (inSight && MainTargetedObject == null)
+            inSight = false;
+
         float prev = currentAwareness;
 
         if (inSight)
@@ -146,8 +157,10 @@ public class VisionCone : MonoBehaviour
 
         if (inSight)
         {
-            Vector3 direction = (MainTargetedObject.Transform.position - transform.position).normalized;
-            EventData sightData = new EventData(MainTargetedObject.Transform.position, direction);
+            Vector3 targetPos = MainTargetedObject.transform.position;
+            Vector3 direction = (targetPos - transform.position).normalized;
+            EventData sightData = new EventData(targetPos, direction, MainTargetedObject);
+            lastSightData = sightData;
 
             if (prev == 0f)
                 TargetEnterSight?.Invoke(this, sightData);
@@ -160,19 +173,18 @@ public class VisionCone : MonoBehaviour
 
             if (currentAwareness >= AlarmAwareness)
             {
-
                 if (MainTargetedObject.Type == ObservableType.Hostile)// && !HasPlayerSeen
                 {
-                    EnemyManager.instance.LKP = MainTargetedObject.transform.position;
-
+                    EnemyManager.instance.LKP = targetPos;
 
                     TargetFullySeen?.Invoke(this, sightData);
 
                     HasPlayerSeen = true;
-                    if (HasNotified)
-                        return;
-                    OnNotified?.Invoke();
-                    HasNotified = true;
+                    if (!HasNotified)
+                    {
+                        OnNotified?.Invoke();
+                        HasNotified = true;
+                    }
                 }
                 else if (MainTargetedObject.Type == ObservableType.Clue && !alarmFired)
                 {
@@ -194,7 +206,10 @@ public class VisionCone : MonoBehaviour
                 alarmFired = false;
 
             if (prev > 0f && currentAwareness <= 0f)
-                TargetoutSight?.Invoke(this, new EventData());
+            {
+                TargetoutSight?.Invoke(this, lastSightData ?? new EventData());
+                lastSightData = null;
+            }
         }
 
         if (MainTargetedObject != previousTarget)
@@ -228,23 +243,26 @@ public class VisionCone : MonoBehaviour
         SightIndicator.UpdateIndicator(currentAwareness, AlarmAwareness, smoothedAngle);
     }
 
-    private void OnTargetEnterSight(object sender, EventArgs e)
+    private void OnTargetEnterSight(object sender, EventData e)
     {
-        if (MainTargetedObject?.Type != ObservableType.Hostile) return;
+        if (e?.TargetType != ObservableType.Hostile) return;
         if (SightIndicator != null) Destroy(SightIndicator.parent);
         SightIndicator = PlayerComponents.Instance.PlayerUI.CreateIndicator();
     }
 
-    private void OnTargetoutSight(object sender, EventArgs e)
+    private void OnTargetoutSight(object sender, EventData e)
     {
         HasPlayerSeen = false;
 
         if (SightIndicator == null) return;
         Destroy(SightIndicator.parent);
+        SightIndicator = null;
     }
 
     private void OnDestroy()
     {
+        TargetEnterSight -= OnTargetEnterSight;
+        TargetoutSight -= OnTargetoutSight;
         if (SightIndicator != null) Destroy(SightIndicator.parent);
     }
 

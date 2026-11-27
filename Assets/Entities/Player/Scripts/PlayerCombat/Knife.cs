@@ -4,11 +4,11 @@ using UnityEngine;
 public class Knife : MonoBehaviour
 {
     [SerializeField] Transform Origin;
+    [SerializeField] EnemyVisualAudios audios;
 
     [Header("Hitbox args")]
     [SerializeField] float Radius = 0.3f;
     [SerializeField] float Distance = 1.0f;
-
     
 
     [SerializeField] bool ShowGizmos;
@@ -39,7 +39,7 @@ public class Knife : MonoBehaviour
             {
                 PlayerSoundManager.instance.PlayKnifeStab(HitInfo.point);
                 HitInfo.collider.gameObject.GetComponentInParent<HealthManager>().ApplyKnifeDamage();
-                EnemyVisualAudios.instance.PlayBloodVFX(HitInfo.point);
+                audios.PlayBloodVFX(HitInfo.point);
             }
             else
             {

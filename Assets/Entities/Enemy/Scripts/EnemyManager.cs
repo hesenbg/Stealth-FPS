@@ -269,7 +269,7 @@ public class EnemyManager : MonoBehaviour
     }
 
 
-    public void CallAlliesOnClue(Vector3 pos, int NumberOfAllies, EnemyEvents Sender)
+    public void CallAlliesOnClue(Vector3 pos, int NumberOfAllies, EnemyEvents Sender, EventData sourceData = null)
     {
         CheckEnemies();
 
@@ -286,7 +286,7 @@ public class EnemyManager : MonoBehaviour
             sorted.Add((e, dist));
         }
 
-        EventData data = new EventData(pos, GetDirection(pos));
+        EventData data = sourceData ?? new EventData(pos, GetDirection(pos));
 
         sorted.Sort((a, b) => a.dist.CompareTo(b.dist));
 

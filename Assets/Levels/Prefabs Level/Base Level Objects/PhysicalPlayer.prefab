@@ -6745,6 +6745,7 @@ MonoBehaviour:
   PickUpKey: 98
   HealKey: 118
   CurrentGunState: 0
+  IsCrouching: 0
 --- !u!114 &7329610597694372238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7046,7 +7047,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HearableObject
   type: 0
-  range: 3
+  range: 2
 --- !u!1 &4180656000701947344
 GameObject:
   m_ObjectHideFlags: 0
@@ -14613,8 +14614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f6f74c5e42a2ef459c56227b4fb3274, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HearableObject
-  type: 1
-  range: 6
+  type: 2
+  range: 7
 --- !u!1 &9087770479541186529
 GameObject:
   m_ObjectHideFlags: 0

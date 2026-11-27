@@ -2,8 +2,10 @@ using UnityEngine;
 public class EnemyCombatLogic : MonoBehaviour
 {
     [SerializeField] float TimeBetweenShots = 1f; // time between shots in seconds
+
+    [SerializeField] EnemyVisualAudios audios;
+
     float fireTimer = 0f;
-    [SerializeField] LayerMask TargetLayer;
     [SerializeField] int damage;
      Vector3 _lastShotDirection = Vector3.zero;
     public void Shoot(Vector3 Pos, EnemyType Type)
@@ -12,7 +14,7 @@ public class EnemyCombatLogic : MonoBehaviour
 
         _lastShotDirection = Direction;
 
-        if (Physics.Raycast(transform.position, Direction, out RaycastHit hit, 100f, TargetLayer, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(transform.position, Direction, out RaycastHit hit, 100f))
         {
             if (hit.collider.TryGetComponent<HealthManager>(out HealthManager healthmanager))
             {
@@ -21,9 +23,9 @@ public class EnemyCombatLogic : MonoBehaviour
         }
 
         if (Type == EnemyType.Sniper)
-            EnemyVisualAudios.instance.PlaySniperFireSound(transform.position);
+            audios.PlaySniperFireSound(transform.position);
         else
-            EnemyVisualAudios.instance.PlayPistolFireSound(transform.position);
+            audios.PlayPistolFireSound(transform.position);
     }
 
     void Update()

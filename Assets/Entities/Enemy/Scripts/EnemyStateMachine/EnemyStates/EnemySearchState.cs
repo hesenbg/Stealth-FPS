@@ -33,9 +33,14 @@ public class EnemySearchState : EnemyState
 
         ready = false;
 
+        // Fallback: if CluePosition was never set, use the last known player position
+        Vector3 clue = context.enemyAIData.CluePosition;
+        if (clue == Vector3.zero)
+            clue = EnemyManager.instance.LKP;
+
         covers = EnemyManager.instance.GenerateCoverPos(3, 8f, context.parent.transform.position);
 
-        covers.Insert(0, context.enemyAIData.CluePosition);
+        covers.Insert(0, clue);
 
         coverIndex = 0;
 
@@ -100,6 +105,6 @@ public class EnemySearchState : EnemyState
 
     void SetNextDestination()
     {
-        context.agent.SetDestination(covers[coverIndex]);
+        SetDestination(covers[coverIndex]);
     }
 }

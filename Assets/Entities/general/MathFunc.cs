@@ -4,19 +4,19 @@ public static class MathFunc
 {
     public static float ForwardSight(Vector3 direction, Vector3 forward)
     {
-        float ForwardDot = Vector3.Dot(direction, forward);
+        float ForwardDot = Mathf.Clamp(Vector3.Dot(direction, forward), -1f, 1f);
         return Mathf.Acos(ForwardDot) * Mathf.Rad2Deg;
     }
 
     public static float UpSight(Vector3 direction, Vector3 up)
     {
-        float UpDot = Vector3.Dot(direction, up);
+        float UpDot = Mathf.Clamp(Vector3.Dot(direction, up), -1f, 1f);
         return Mathf.Acos(UpDot) * Mathf.Rad2Deg;
     }
 
     public static float RightSight(Vector3 direction, Vector3 right)
     {
-        float rightDot = Vector3.Dot(direction, right);
+        float rightDot = Mathf.Clamp(Vector3.Dot(direction, right), -1f, 1f);
         return Mathf.Acos(rightDot) * Mathf.Rad2Deg;
     }
 

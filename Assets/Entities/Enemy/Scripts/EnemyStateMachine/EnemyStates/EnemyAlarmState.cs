@@ -51,7 +51,7 @@ public class EnemyAlarmState : EnemyState
 
         context.enemyAIData.AlarmedEnemy = Alarmed;
 
-        context.agent.SetDestination(CachedDirectPos);
+        SetDestination(CachedDirectPos);
         yield return null;
     }
 

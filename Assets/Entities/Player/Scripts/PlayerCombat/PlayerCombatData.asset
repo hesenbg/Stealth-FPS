@@ -20,9 +20,9 @@ MonoBehaviour:
   reloadTime: 1.4
   baseDamage: 40
   hsMultipiler: 3
-  recoilRecoverySpeed: 0.4
+  recoilRecoverySpeed: 0.6
   recoilBuildupSpeed: 1.5
-  heatDecayDelay: 0.5
+  heatDecayDelay: 0.1
   heatDecayRate: 2
   recoilPattern:
   - {x: 0.01, y: 0.005}
@@ -36,17 +36,26 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: -0.25
-      inSlope: 0.3125
-      outSlope: 0.3125
+      inSlope: 0.14180762
+      outSlope: 0.14180762
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
+      time: 2.7604423
+      value: 0.14145172
+      inSlope: 0.41721615
+      outSlope: 0.41721615
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
       time: 4
       value: 1
-      inSlope: 0.3125
-      outSlope: 0.3125
+      inSlope: 0.6926247
+      outSlope: 0.6926247
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -54,4 +63,4 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  adsRecoilDamper: 0.2
+  adsRecoilDamper: 0.1

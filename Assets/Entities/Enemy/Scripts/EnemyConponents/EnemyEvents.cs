@@ -6,10 +6,28 @@ public class EventData : EventArgs
     Vector3 position;
     Vector3 direction;
 
-    public EventData(Vector3 pos, Vector3 dir)
+    public ObservableObject TargetObject { get; private set; }
+    public ObservableType? TargetType { get; private set; }
+    public GameObject SourceObject { get; private set; }
+
+    public EventData(Vector3 pos, Vector3 dir, ObservableObject target = null)
     {
         position = pos;
         direction = dir;
+        TargetObject = target;
+        if (target != null)
+        {
+            TargetType = target.Type;
+            SourceObject = target.gameObject;
+        }
+    }
+
+    public EventData(Vector3 pos, Vector3 dir, GameObject sourceObject, ObservableType? targetType = null)
+    {
+        position = pos;
+        direction = dir;
+        SourceObject = sourceObject;
+        TargetType = targetType;
     }
 
     public EventData()
@@ -19,6 +37,11 @@ public class EventData : EventArgs
     public Vector3 GetPos()
     {
         return position;
+    }
+
+    public Vector3 GetDirection()
+    {
+        return direction;
     }
 }
 
@@ -90,7 +113,7 @@ public class EnemyEvents : MonoBehaviour
         //Debug.Log("Firing Clue Found Event at: " );
         //SearchEvent?.Invoke(this, data);
 
-        EnemyManager.instance.CallAlliesOnClue(data.GetPos(), 2, this);
+        EnemyManager.instance.CallAlliesOnClue(data.GetPos(), 2, this, data);
     }
 
     public void FireSearchState(EventData data)

@@ -10,6 +10,7 @@ public class EnemyHealthManager : HealthManager
     [SerializeField] GameObject CoreObjectToBeDestroyed;
     [SerializeField] GameObject RagdollObject;
     [SerializeField] EnemyEvents EnemyEvents;
+    [SerializeField] EnemyVisualAudios EnemyVisualAudios;
 
     public EnemyAIData data;
     [SerializeField] EnemyUI UI;
@@ -31,14 +32,14 @@ public class EnemyHealthManager : HealthManager
     {
         if(damage>=MaxHealth)
             GetHeadShotDamage();
-        EnemyVisualAudios.instance.PlayBodyHit(transform.position);
-        EnemyVisualAudios.instance.PlayBloodVFX(Head.position);
+        EnemyVisualAudios.PlayBodyHit(transform.position);
+        EnemyVisualAudios.PlayBloodVFX(Head.position);
     }
 
     public void GetHeadShotDamage()
     {
         ApplyLethalDamage();
-        EnemyVisualAudios.instance.PlayHeadHit(transform.position);
+        EnemyVisualAudios.PlayHeadHit(transform.position);
     }
 
     public override void ApplyKnifeDamage()

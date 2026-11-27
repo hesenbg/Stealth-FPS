@@ -32,7 +32,7 @@ public class EnemyIdleState : EnemyState
         context.events.AlarmEvent += OnAlarmState;
 
 
-        context.agent.SetDestination(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex]);
+        SetDestination(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex]);
 
         while (!context.CheckArrivedPoint(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex], 0.01f))
             yield return null;
@@ -93,7 +93,7 @@ public class EnemyIdleState : EnemyState
             else
             {
                 context.enemyAIData.CurrentPatrolPosIndex = (context.enemyAIData.CurrentPatrolPosIndex + 1) % worldPatrolPositions.Length;
-                context.agent.SetDestination(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex]);
+                SetDestination(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex]);
                 HasCheckAroundEnded = true;
             }
         }
@@ -104,7 +104,7 @@ public class EnemyIdleState : EnemyState
         context.agent.ResetPath();
         yield return new WaitForSeconds(waitTime);
         context.enemyAIData.CurrentPatrolPosIndex = (context.enemyAIData.CurrentPatrolPosIndex + 1) % worldPatrolPositions.Length;
-        context.agent.SetDestination(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex]);
+        SetDestination(worldPatrolPositions[context.enemyAIData.CurrentPatrolPosIndex]);
         HasCheckAroundEnded = true;
     }
 

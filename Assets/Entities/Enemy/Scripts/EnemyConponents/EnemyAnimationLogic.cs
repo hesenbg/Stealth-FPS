@@ -18,6 +18,8 @@ public class EnemyAnimationLogic : MonoBehaviour
 
     [SerializeField] AwarenessFSM awareness;
 
+    [SerializeField] EnemyVisualAudios fsmAudios;
+
     NavMeshAgent agent;
 
     public event EventHandler InvestigationEnd;
@@ -166,6 +168,6 @@ public class EnemyAnimationLogic : MonoBehaviour
 
     public void OnFootPressed()
     {
-        EnemyVisualAudios.instance.PlayFootStep(transform.position);
+        fsmAudios.PlayFootStep(transform.position);
     }
 }

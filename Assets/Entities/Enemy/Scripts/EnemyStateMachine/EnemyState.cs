@@ -6,4 +6,9 @@ public abstract class EnemyState : BaseState<EnemyStateMachine.EnemyState>
     {
         context = _context;
     }
+
+    protected bool SetDestination(UnityEngine.Vector3 target)
+    {
+        return context.SetDestination(target, StateKey);
+    }
 }

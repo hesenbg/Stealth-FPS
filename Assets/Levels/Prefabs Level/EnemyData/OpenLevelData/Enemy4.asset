@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Enemy4
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAIData
   CurrentAwarenessState:
-    SightRange: 10
-    AwarenessSpeed: 8
-    Angle: 45
-    AllyCallSpeed: 2
-    AllyCallNumber: 2
-    AudioDetetctionRange: 8
-    MovementSpeed: 0.7
-  MinClearSightThreshold: 2.5
+    SightRange: 24
+    AwarenessSpeed: 20
+    Angle: 65
+    AllyCallSpeed: 1
+    AllyCallNumber: 3
+    AudioDetetctionRange: 13
+    MovementSpeed: 1.5
+    ClearSightThreshold: 6
   type: 0
   PatrolPositions:
   - Position: {x: 0, y: 0, z: 0}
@@ -44,7 +44,7 @@ MonoBehaviour:
   - Position: {x: 6.2, y: 0, z: -1.59}
     WaitTime: 0
   IdleSpeed: 2.5
-  CurrentPatrolPosIndex: 1
+  CurrentPatrolPosIndex: 2
   WonderTimer: 3.5
   last:
     Position: {x: 0, y: 0, z: 0}
@@ -56,7 +56,7 @@ MonoBehaviour:
   AlarmedEnemy: 0
   IsHiding: 0
   peekPhase: 0
-  CluePosition: {x: 0, y: 0, z: 0}
+  CluePosition: {x: -58.01545, y: 1.45, z: -8.540001}
   InterplationSpeed: 8
   AllyCallDelay: 1.5
   CalledAllyNumber: 1

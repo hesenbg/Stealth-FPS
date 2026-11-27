@@ -7,6 +7,7 @@ public class EnemySuspiciousState : EnemyState
     public enum SuspiciousDegree { Glance, Investigate, Search }
     InvestigationPhase phase;
     SuspiciousDegree degree = SuspiciousDegree.Glance;
+    bool hasCalledAllies;
 
     EnemyStateMachine.EnemyState NextState;
 
@@ -37,6 +38,7 @@ public class EnemySuspiciousState : EnemyState
         NextState = EnemyStateMachine.EnemyState.Suspicious;
 
         degree = SuspiciousDegree.Glance;
+        hasCalledAllies = false;
 
         ResetState();
 
@@ -69,9 +71,11 @@ public class EnemySuspiciousState : EnemyState
 
     public override void OnStateUpdate()
     {
-        if(degree == SuspiciousDegree.Search)
+        if(degree == SuspiciousDegree.Search && !hasCalledAllies)
         {
-            EnemyManager.instance.CallAlliesOnClue(context.enemyAIData.CluePosition, 2, context.events);
+            hasCalledAllies = true;
+            context.enemyAIData.CluePosition = context.enemyAIData.last.Position;
+            EnemyManager.instance.CallAlliesOnClue(context.enemyAIData.last.Position, 2, context.events);
         }
 
         switch (phase)
@@ -84,7 +88,7 @@ public class EnemySuspiciousState : EnemyState
                 }
                 break;
             case InvestigationPhase.Navigating:
-                context.agent.SetDestination(context.enemyAIData.last.Position);
+                SetDestination(context.enemyAIData.last.Position);
                 if (context.CheckArrivedSight(context.enemyAIData.last.Position, 0.8f))
                 {
                     context.agent.updateRotation = false;
@@ -117,9 +121,12 @@ public class EnemySuspiciousState : EnemyState
         context.agent.ResetPath();
     }
 
-    private void OnSuspiciousTargetOnSight(object sender, EventArgs e)
+    private void OnSuspiciousTargetOnSight(object sender, EventData e)
     {
         ResetState();
+
+        if (e != null && e.GetPos() != Vector3.zero)
+            context.enemyAIData.last.Position = e.GetPos();
 
         degree = (SuspiciousDegree)Mathf.Min((int)degree + 1, (int)SuspiciousDegree.Search);
     }

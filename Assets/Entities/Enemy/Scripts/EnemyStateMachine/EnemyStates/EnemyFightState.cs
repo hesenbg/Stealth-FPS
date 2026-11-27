@@ -122,7 +122,7 @@ public class EnemyFightState : EnemyState
         while (true)
         {
             Vector3 target = rushPositions[index % RUSH_POS_COUNT];
-            context.agent.SetDestination(target);
+            SetDestination(target);
             yield return new WaitUntil(() => context.CheckArrivedSight(target, 0.2f));
             float stopTimer = 0f;
             while (stopTimer < 1.5f)
@@ -145,7 +145,7 @@ public class EnemyFightState : EnemyState
     private IEnumerator PeekRoutine()
     {
         context.enemyAIData.peekPhase = PeekEnemy.Cover;
-        context.agent.SetDestination(context.enemyAIData.PeekData.CoverPos);
+        SetDestination(context.enemyAIData.PeekData.CoverPos);
         yield return new WaitUntil(() => context.CheckArrivedSight(context.enemyAIData.PeekData.CoverPos, 0.1f));
         while (true)
         {
@@ -155,11 +155,11 @@ public class EnemyFightState : EnemyState
             context.enemyAIData.peekPhase = PeekEnemy.Peek;
             context.enemyAIData.IsHiding = false;
             Vector3 peekPos = context.parent.transform.position + context.enemyAIData.PeekData.PeekDirection;
-            context.agent.SetDestination(peekPos);
+            SetDestination(peekPos);
             yield return new WaitForSeconds(context.enemyAIData.PeekDuration);
             context.enemyAIData.peekPhase = PeekEnemy.Cover;
             context.enemyAIData.IsHiding = true;
-            context.agent.SetDestination(context.enemyAIData.PeekData.CoverPos);
+            SetDestination(context.enemyAIData.PeekData.CoverPos);
             yield return new WaitUntil(() => context.CheckArrivedSight(context.enemyAIData.PeekData.CoverPos, 0.1f));
         }
     }

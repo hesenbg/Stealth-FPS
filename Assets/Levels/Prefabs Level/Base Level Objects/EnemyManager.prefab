@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1310404475865372642}
   - component: {fileID: 8981600484720182275}
   - component: {fileID: 1121621966205939115}
-  - component: {fileID: 539117760409260367}
   m_Layer: 0
   m_Name: EnemyManager
   m_TagString: Untagged
@@ -77,7 +76,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bde3f9d84c4e4343b05e276e200e89f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemies: []
   CoverPositions: []
   CoverLayers:
     serializedVersion: 2
@@ -94,38 +92,3 @@ MonoBehaviour:
   numberofcovers: 12
   range: 20
   CloseDistance: 10
-  PeekThreatSource: {fileID: 0}
-  PeekOriginSource: {fileID: 0}
-  PeekRange: 10
-  GizmoPeekAvalibe: 1
-  GizmoBackwardsFromPlayer: {x: -0, y: -0, z: -1}
-  GizmoPeekSide: {x: -1, y: -0, z: -0}
-  GizmoPeekPositionSearchPosition: {x: 7.58679, y: 1.3199999, z: 0.3406105}
-  FlankOriginSource: {fileID: 0}
-  FlankThreatSource: {fileID: 0}
-  FlankRange: 10
-  BehindDistance: 5
-  GizmoFlankPos: {x: 7.6380916, y: 0.5833334, z: -1.7583618}
-  GizmoFlankViable: 1
-  GizmoDirectPos: {x: 0, y: 0, z: 0}
---- !u!114 &539117760409260367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2547316813589040025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf878a2a98bb67846b5eb238a4dfcfa0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisualAudios
-  BloodEffect: {fileID: 6171490706593915851, guid: 2f23776c8e5b3f8488d67d6a0b87710d, type: 3}
-  effectDestroyTime: 2
-  BodyHitSound: {fileID: 8300000, guid: 9dbd5d948a6d2d9478137c325ea48938, type: 3}
-  HeadHitSound: {fileID: 8300000, guid: e9b8b0df3b70f5c43b09b60759144be0, type: 3}
-  BodyHitVolume: 1
-  HeadHitVolume: 1
-  EnemyFootStep: {fileID: 8300000, guid: 39c32389158b8d648a8d237d18f75c74, type: 3}
-  GuardShoot: {fileID: 8300000, guid: b13395e10dfdb2e4c99c16702c60f87c, type: 3}
-  SniperShoot: {fileID: 8300000, guid: 3450636928565f24ba5718d360d41d83, type: 3}

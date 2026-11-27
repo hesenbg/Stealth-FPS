@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class EnemyVisualAudios : MonoBehaviour
 {
-    public static EnemyVisualAudios instance; 
+    [Header("Audio Sources")]
+    [SerializeField] AudioSource Movement;
+    [SerializeField] AudioSource combat;
 
     [Header("Visual Effects")]
     [SerializeField] GameObject BloodEffect;
@@ -49,12 +51,6 @@ public class EnemyVisualAudios : MonoBehaviour
     public void PlayFootStep(Vector3 pos)
     {
         AudioSource.PlayClipAtPoint(EnemyFootStep, pos,1f);
-    }
-
-    private void Awake()
-    {
-        if (instance == null) instance = this;
-        else Destroy(gameObject);
     }
 
     public void PlayBloodVFX(Vector3 WorldPos)
